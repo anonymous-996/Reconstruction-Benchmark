@@ -1,0 +1,169 @@
+﻿No.,Title
+1,dnaHNet: A Scalable and Hierarchical Foundation Model for Genomic Sequence Learning
+2,Asymmetric Perturbation in Solving Bilinear Saddle-Point Optimization
+3,"Position: Don't Just ""Fix it in Post'': A Science of AI Must Study Learning Dynamics"
+4,Benchmarking at the Edge of Comprehension
+5,Do We Need Adam? Surprisingly Strong and Sparse Reinforcement Learning with SGD in LLMs
+6,DiScoFormer: Plug-In Density and Score Estimation with Transformers
+7,Are VLMs Seeing or Just Saying? Uncovering the Illusion of Visual Re-examination
+8,LASER: Learning Active Sensing for Continuum Field Reconstruction
+9,FLIP2: Expanding Protein Fitness Landscape Benchmarks for Real-World Machine Learning Applications
+10,Mixtures Closest To A Given Measure: A Semidefinite Programming Approach
+11,CLEAR: Context-Aware Learning with End-to-End Mask-Free Inference for Adaptive Subtitle Removal
+12,Learning Unmasking Policies for Diffusion Language Models
+13,daVinci-Dev: Agent-native Mid-training for Software Engineering
+14,A Systematic Study of Behavioral Cloning for Scientific Data Annotation
+15,Multimodal Nested Learning for Decoupled and Coordinated Optimization
+16,On the Convergence Rate of LoRA Gradient Descent
+17,Strategic Navigation or Stochastic Search? How Agents and Humans Reason Over Document Collections
+18,Less is Enough: Synthesizing Diverse Data in Feature Space of LLMs
+19,Protein Autoregressive Modeling via Multiscale Structure Generation
+20,AI Engram: In Search of Memory Traces in Artificial Intelligence
+21,Motion Attribution for Video Generation
+22,VenusBench-Mobile: A Challenging and User-Centric Benchmark for Mobile GUI Agents with Capability Diagnostics
+23,Riemannian Metric Matching for Scalable Geometric Modeling of Distributions
+24,PhotoAgent: Exploratory Visual Aesthetic Planning with Large Vision Models
+25,Protein Fold Classification at Scale: Benchmarking and Pretraining
+26,Guaranteed Optimal Compositional Explanations for Neurons
+27,Revenue Efficiency of Correlated Equilibria in First Price Auctions
+28,OPUS: Towards Efficient and Principled Data Selection in Large Language Model Pre-training in Every Iteration
+29,Diffract: Spectral View of LLM Domain Adaptation
+30,Don't Force the Fit: Bounded Log-Likelihood Loss for Enhanced Reasoning in Large Language Models
+31,Chebyshev Policies and the Mountain Car Problem: Reinforcement Learning for Low-dimensional Control Tasks
+32,Learning Human-Robot Collaboration via Heterogeneous-Agent Lyapunov Policy Optimization
+33,From Feasible to Practical: Pareto-Optimal Synthesis Planning
+34,Position: Anthropomorphic Misalignment Research Needs Stronger Evidence
+35,Controlled LLM Training on Spectral Sphere
+36,Optimal and Scalable MAPF via Multi-Marginal Optimal Transport and Schrödinger Bridges
+37,Detecting the Semantic Fixed Point: A Geometric Framework for Efficient Inference
+38,ReViT: Rotational-equivariant Vision Transformers for Neural PDE Solvers
+39,Monitoring Monitorability
+40,Foundations of Equivariant Deep Learning: Unifying Graph and Sheaf Neural Networks
+41,Maximum Likelihood Reinforcement Learning
+42,Evaluating Robustness of Reasoning Models on Parameterized Logical Problems
+43,Minimax Optimal Strategy for Delayed Observations in Online Reinforcement Learning
+44,Rex: A Family of Reversible Exponential (Stochastic) Runge-Kutta Solvers
+45,ECHO: Elastic Speculative Decoding with Sparse Gating for High-Concurrency Scenarios
+46,The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes
+47,TG-RAG: A Retrieval-Augmented Framework for Reasoning Guidance in Specialized Domains
+48,RoboMME: Benchmarking and Understanding Memory for Robotic Generalist Policies
+49,On Minimum Depth and Width of Floating-Point Neural Networks for Representing Floating-Point Functions
+50,Towards Sub-second Biological Foundation Model Infrastructure: A Quantized Consistency Diffusion Framework for Molecular Docking
+51,Optimal Decision-Making Based on Prediction Sets
+52,Unsupervised Partner Design Enables Robust Ad-hoc Teamwork
+53,Understanding Reasoning Collapse in LLM Agent Reinforcement Learning
+54,MuonSSM: Orthogonalizing State Space Models for Sequence Modeling
+55,VALUEFLOW: Toward Pluralistic and Steerable Value-based Alignment in Large Language Models
+56,The Expressivity Limits of Transformers
+57,Jailbreak Foundry: From Papers to Runnable Attacks for Reproducible Benchmarking
+58,Position: AI Should Facilitate Democratic Deliberation at Scale
+59,Position: Stop Automating Peer Review Without Rigorous Evaluation
+60,Any-Order GPT as Masked Diffusion Model: Decoupling Formulation and Architecture
+61,Exact Functional ANOVA Decomposition for Categorical Inputs
+62,Mitigating Reward Hacking in RLHF via Bayesian Non-negative Reward Modeling
+63,Bad Seeing or Bad Thinking? Rewarding Perception for Multimodal Reasoning
+64,DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research
+65,DroneDINO: Towards Heterogeneous Routed Mixture of Experts for Drone-based Unified Object Detection
+66,Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers
+67,Position: The AI Imperative: Scaling High-Quality Peer Review in Machine Learning
+68,Error Propagation Mechanisms and Compensation Strategies for Quantized Diffusion Models
+69,Joint Learning in the Gaussian Single Index Model
+70,Quantifying Frontier LLM Capabilities for Container Sandbox Escape
+71,Large Language Models Develop Novel Social Biases Through Adaptive Exploration
+72,Simultaneous Speech-to-Speech Translation Without Aligned Data
+73,Lottery Prior: Randomized Neural Compression for Zero-Shot Inverse Problems
+74,SVRG and Beyond via Posterior Correction
+75,High-accuracy and dimension-free sampling with diffusions
+76,Incentivizing Truthfulness and Collaborative Fairness in Bayesian Learning
+77,Robust Harmful Features Under Jailbreak Attacks: Mechanistic Evidence from Attention Head Specialization in Large Language Models
+78,Towards Fair Sequential Decision-Making: A Causal Decomposition Approach
+79,When the Prompt Becomes Visual: Vision-Centric Jailbreak Attacks for Large Image Editing Models
+80,"Is Your LLM Overcharging You? Tokenization, Transparency, and Incentives"
+81,Video-Based Optimal Transport for Feedback-Efficient Offline Preference-Based Reinforcement Learning
+82,The Flexibility Trap: Rethinking the Value of Arbitrary Order in Diffusion Language Models
+83,Mechanistic Data Attribution: Tracing the Training Origins of Interpretable LLM Units
+84,Scalable Event Cloud Network for Event-based Classification
+85,"ConFlux: Multivariate Time Series in Flux, One Unified Forecast in Confluence"
+86,Position: The Alignment Community is Unintentionally Building a Censor’s Toolkit
+87,DPO Unchained: Your Training Algorithm is Secretly Disentangled in Human Choice Theory (and Its Loss' Convexity is Dispensable)
+88,CAT-Q: Cost-efficient and Accurate Ternary Quantization for LLMs
+89,A Recursive Decomposition Framework for Causal Structure Learning in the Presence of Latent Variables
+90,CoEvol-NO: State and Coordinate Co-Evolution with an Error-Driven Predictor-Corrector Paradigm for Neural Operator Transformer
+91,From Abstraction to Instantiation: Learning Behavioral Representation for Vision-Language-Action Model
+92,From Text to Forecasts: Bridging Modality Gap with Temporal Evolution Semantic Space
+93,DISCO: Mitigating Bias in Deep Learning with Conditional Distance Correlation
+94,Geometric Flow Grounding: A Unified Manifold Decoupling Framework for Dynamics Discovery and Verification
+95,POET-X: Memory-efficient LLM Training by Scaling Orthogonal Transformation
+96,High-accuracy sampling for diffusion models and log-concave distributions
+97,Information Flow Reveals When to Trust Language Models
+98,From Pixels to Tokens: A Systematic Study of Latent Action Supervision for Vision-Language-Action Models
+99,Pretrained Vision-Language-Action Models are Surprisingly Resistant to Forgetting in Continual Learning
+100,Solving Time-Dependent Differential Equations with Physical Dynamical Systems
+101,ReQAT: Achieving Full-Precision Reasoning Accuracy with 4-bit Floating-Point Quantization-Aware Training
+102,Disentangling Latent Risk Pathways via Bayesian Hypergraph Inference
+103,Rational Transductors
+104,Modeling Hierarchical Thinking in Large Reasoning Models
+105,Markov Chain Monte Carlo without Evaluating the Target: an Auxiliary Variable Approach
+106,Path-dependent Discrete Amortized Inference
+107,On the Identifiability of Poisson Branching Structural Causal Model Under Latent Confounding
+108,Reward-free Alignment for Conflicting Objectives
+109,Training-Free Bayesian Filtering with Generative Emulators
+110,Skip a Layer or Loop It? Learning Program-of-Layers in LLMs
+111,To Grok Grokking: Provable Grokking in Ridge Regression
+112,XR-1: Towards Versatile Vision-Language-Action Models via Learning Unified Vision-Motion Representations
+113,Necessary Conditions for Compositional Generalization of Embedding Models
+114,Distributional Inverse Reinforcement Learning
+115,3ViewSense: Spatial and Mental Perspective Reasoning from Orthographic Views in Vision-Language Models
+116,Position: There are futures that benchmark-driven AI cannot see
+117,FlatLand: Personalized Graph Federated Learning via Tailored Lorentz Space
+118,Mind Your Margin and Boundary: Are Your Distilled Datasets Truly Robust?
+119,Midtraining Bridges Pretraining and Posttraining Distributions
+120,On Computation and Reinforcement Learning
+121,MV-FGAD: Towards Efficient and Effective Federated Graph Anomaly Detection via Multi-view Learning
+122,CausalGame: Benchmarking Causal Thinking of LLM Agents in Games
+123,ThreadWeaver: Adaptive Threading for Efficient Parallel Reasoning in Language Models
+124,Non-Euclidean Gradient Descent Operates at the Edge of Stability
+125,On the Difficulty of Learning a Meta-network for Training Data Selection
+126,Agent0-VL: Exploring Self-Evolving Agent for Tool-Integrated Vision-Language Reasoning
+127,PRISM: Gauge-Invariant Tangent-Space Differentially Private LoRA
+128,Second-Order Smooth Planning with Optimal-Transport Bellman Smoothing
+129,PhenoBrain: Phenotype-Conditioned Long-Range Communication for Multi-Modal Brain Network Analysis
+130,"Characterizing, Evaluating, and Optimizing Complex Reasoning"
+131,TokSuite: Measuring the Impact of Tokenizer Choice on Language Model Behavior
+132,The Signal is in the Steps: Local Scoring for Reasoning Data Selection
+133,Holi-Spatial: Evolving Video Streams into Holistic 3D Spatial Intelligence
+134,SpatioLM: Towards General Physical Spatial Intelligence in Vision-Language Models
+135,WeDLM: Reconciling Diffusion Language Models with Standard Causal Attention for Fast Inference
+136,Rare Event Analysis of Large Language Models
+137,Transforming Weather Data from Pixel to Latent Space
+138,Robust Contextual Optimization with Missing Covariates
+139,Towards Hierarchy–Uniformity Equilibrium: Recovering Semantic Depth in Hypergraph Contrastive Learning
+140,Stabilizing the Q-Gradient Field for Policy Smoothness in Actor-Critic Methods
+141,DOUBT: Decoupled Object-level Understanding and Bridging via vMF-based Trustworthiness for Hallucination Detection in MLLMs
+142,$\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment
+143,Faster Activation Functions at the Edge for Post-Training Speedups
+144,Position: Irresponsible AI: big tech’s influence on AI research and associated impacts
+145,A Random Matrix Perspective on the Consistency of Diffusion Models
+146,Position: AI/ML Deepfake Research is Misaligned with AI Generated Non-Consensual Intimate Imagery (AIG-NCII)
+147,Expressivity-Efficiency Tradeoffs for Hybrid Sequence Models
+148,Learning to Theorize the World from Observation
+149,Equilibrium Pricing in Oligopolistic Data Markets
+150,Characterizing Agents in Production
+151,FlashSinkhorn: IO-Aware Entropic Optimal Transport on GPU
+152,GoodDiffusion: Proactive Copyright Protection for Diffusion Generative Models via Learnable Sample-specific Signatures
+153,Equivalence of Context and Parameter Updates in Modern Transformer Blocks
+154,How much do language models memorize?
+155,Focus and Dilution: The Multi-stage Learning Process of Attention
+156,Prescriptive Scaling Reveals the Evolution of Language Model Capabilities
+157,On the Limits of LLM Adaptability: Impact of LLM Pre-Training on Annotation Task Performance
+158,Orthogonal Concept Erasure for Diffusion Models
+159,FlashSketch: Sketch-Kernel Co-Design for Fast Sparse Sketching on GPUs
+160,Nash Equilibria in Games with Playerwise Concave Coupling Constraints: Existence and Computation
+161,CVE-Factory: Scaling Expert-Level Agentic Tasks for Code Security Vulnerability
+162,Procedural Pretraining: Warming Up Language Models with Abstract Data
+163,SoftJAX & SoftTorch: Empowering Automatic Differentiation Libraries with Informative Gradients
+164,Towards Long-Horizon Interpretability: Efficient and Faithful Multi-Token Attribution for Reasoning LLMs
+165,Which Algorithms Can Graph Neural Networks Learn?
+166,Privacy-Aware Video Anomaly Detection: Guided Orthogonal Projection and a Comprehensive Evaluation Framework
+167,What Preferences Can—and Cannot—Predict in Multi-Agent Online Learning
+168,OMAC: A Holistic Optimization Framework for LLM-Based Multi-Agent Collaboration

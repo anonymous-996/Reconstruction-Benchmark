@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Professor</title>
+  <link rel="stylesheet" href="/static/styles.css?v=43" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-mark">AI</div>
+          <div>
+            <div class="brand-title">AI Professor</div>
+            <div class="brand-subtitle">Research ideation</div>
+          </div>
+        </div>
+        <button
+          id="sidebar-toggle-btn"
+          class="sidebar-icon-btn"
+          type="button"
+          data-tooltip="Collapse sidebar"
+          aria-label="Collapse sidebar"
+          aria-expanded="true"
+          aria-controls="sidebar"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <line x1="9" y1="4" x2="9" y2="20"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button id="new-run-btn" class="new-run-btn" type="button">
+        <span class="plus">+</span> New Run
+      </button>
+      <button id="nature-x-btn" class="new-run-btn nature-x-btn" type="button">
+        Nature X
+      </button>
+
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">History</div>
+        <ul id="run-list" class="run-list"></ul>
+      </div>
+    </aside>
+
+      <main class="main">
+      <div id="sidebar-rail" class="sidebar-rail hidden" aria-hidden="true">
+        <div class="brand-mark brand-mark-sm">AI</div>
+        <div class="sidebar-rail-pill">
+          <button
+            id="sidebar-rail-toggle-btn"
+            class="sidebar-icon-btn"
+            type="button"
+            data-tooltip="Expand sidebar"
+            aria-label="Expand sidebar"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <line x1="9" y1="4" x2="9" y2="20"></line>
+            </svg>
+          </button>
+          <button
+            id="sidebar-rail-new-run-btn"
+            class="sidebar-icon-btn"
+            type="button"
+            data-tooltip="New run"
+            aria-label="New run"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3c-4.4 0-8 3.1-8 7 0 2.2 1.2 4.2 3.2 5.4L6 19l3.5-1.5c.8.2 1.6.3 2.5.3 4.4 0 8-3.1 8-7s-3.6-7-8-7z"></path>
+              <line x1="12" y1="7" x2="12" y2="11"></line>
+              <line x1="10" y1="9" x2="14" y2="9"></line>
+            </svg>
+          </button>
+          <button
+            id="sidebar-rail-nature-x-btn"
+            class="sidebar-icon-btn"
+            type="button"
+            data-tooltip="Nature X"
+            aria-label="Nature X"
+          >
+            NX
+          </button>
+
+        </div>
+      </div>
+
+      <header class="main-header">
+        <div>
+          <h1 id="main-title">New Research Run</h1>
+          <p id="main-subtitle" class="subtitle">Add seed papers, select models, and launch the pipeline.</p>
+        </div>
+        <div class="main-header-actions">
+          <button id="stop-btn" class="stop-btn hidden" type="button">Stop</button>
+          <button id="continue-btn" class="continue-btn hidden" type="button">Continue</button>
+          <button id="duplicate-btn" class="duplicate-btn hidden" type="button">Duplicate</button>
+          <button id="rerun-btn" class="rerun-btn hidden" type="button">Rerun</button>
+          <button id="append-judge-btn" class="append-judge-btn hidden" type="button">Add models</button>
+          <button id="derive-multi-agent-btn" class="derive-multi-agent-btn hidden" type="button">Derive Multi-agent</button>
+          <div id="status-badge" class="status-badge idle">Ready</div>
+        </div>
+      </header>
+
+      <section id="setup-panel" class="setup-panel">
+        <form id="start-form" class="start-form">
+            <div class="form-row input-mode-row">
+            <label>Input mode</label>
+            <div class="mode-toggle" role="radiogroup" aria-label="Input mode">
+              <label class="mode-option">
+                <input type="radio" name="input_mode" value="generation" checked />
+                <span>Generation</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="input_mode" value="reconstruction" />
+                <span>Reconstruction</span>
+              </label>
+            </div>
+            <p id="input-mode-hint" class="form-hint muted">Generation proposes successor research ideas from seed papers. Reconstruction benchmark batch-evaluates how well each model can infer a paper's true research idea from its pre-publication bibliography.</p>
+          </div>
+
+          <div id="reconstruction-mode-section" class="form-row reconstruction-mode-row hidden">
+            <label>Reconstruction mode</label>
+            <div class="mode-toggle" role="radiogroup" aria-label="Reconstruction mode">
+              <label class="mode-option">
+                <input type="radio" name="reconstruction_mode" value="default" checked />
+                <span>Default</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="reconstruction_mode" value="multi_agent" />
+                <span>Multi-agent</span>
+              </label>
+            </div>
+            <p id="reconstruction-mode-hint" class="form-hint muted">Default: each model independently generates 5 hypotheses from blind refs. Multi-agent: one shared model pool for Step A + refs-only cross-model review/Swiss with self-recusal; defaults to Best Models.</p>
+          </div>
+
+          <div id="seed-paper-section">
+          <label for="seed-papers-input" id="seed-papers-label">Seed Papers</label>
+          <p id="seed-paper-hint" class="form-hint muted">Upload PDF or text files with +, or press Enter to add a paper reference. Type a prompt in the box to steer idea generation—it won't be treated as a paper title.</p>
+          <div class="paper-composer" id="paper-composer">
+            <div id="composer-seed-warning" class="composer-seed-warning hidden" role="alert" aria-live="polite"></div>
+            <div id="seed-precheck-panel" class="seed-precheck-panel hidden" role="alert" aria-live="polite"></div>
+            <div id="composer-attachments" class="composer-attachments hidden"></div>
+            <div class="composer-input-row">
+              <input
+                id="paper-upload-input"
+                type="file"
+                accept=".pdf,.txt,.md,.tex,application/pdf,text/plain,text/markdown"
+                multiple
+                hidden
+              />
+              <button
+                id="paper-upload-btn"
+                class="composer-add-btn"
+                type="button"
+                title="Upload paper file"
+                aria-label="Upload paper file"
+              >+</button>
+              <textarea
+                id="seed-papers-input"
+                name="seed_papers_input"
+                rows="1"
+                placeholder="Add paper title, DOI, URL, or a research direction…"
+              ></textarea>
+            </div>
+            <p id="upload-status" class="composer-status muted hidden" aria-live="polite"></p>
+          </div>
+          </div>
+
+          <div class="form-row model-form-row">
+            <div class="model-form-header">
+              <label>Models <span id="model-count" class="muted"></span></label>
+              <div class="model-form-header-actions">
+                <button id="select-best-models-btn" class="text-btn" type="button">Best Models</button>
+                <button id="select-defaults-btn" class="text-btn" type="button">Defaults</button>
+              </div>
+            </div>
+            <div class="model-picker-bar" id="model-picker-bar">
+              <div id="selected-models" class="selected-models"></div>
+              <button
+                id="model-picker-add-btn"
+                type="button"
+                class="model-picker-add-btn"
+                aria-label="Add model"
+                aria-expanded="false"
+                aria-controls="model-picker-popover"
+              >+</button>
+              <div id="model-picker-popover" class="model-picker-popover hidden" role="dialog" aria-label="Choose a model">
+                <div class="model-picker-popover-header">
+                  <input id="model-search" type="search" placeholder="Search OpenRouter models…" autocomplete="off" />
+                  <span id="model-picker-count" class="model-picker-count muted"></span>
+                </div>
+                <div id="model-dropdown-list" class="model-dropdown-list" tabindex="0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="budget-section" class="form-row budget-row">
+            <label for="per-model-budget-input">Per-model budget (USD)</label>
+            <input
+              id="per-model-budget-input"
+              name="per_model_budget_usd"
+              type="number"
+              min="0"
+              step="0.1"
+              value="1"
+            />
+            <p class="form-hint muted">Each selected model may spend up to this amount per run. If exceeded, the run pauses until you approve a budget increase.</p>
+          </div>
+
+          <div id="judge-model-section" class="form-row model-form-row hidden">
+            <div class="model-form-header">
+              <label>Judge models <span id="judge-count" class="muted">(min 1)</span></label>
+              <div class="model-form-header-actions">
+                <button id="select-judge-best-models-btn" class="text-btn" type="button">Best Models</button>
+                <button id="select-judge-defaults-btn" class="text-btn" type="button">Defaults</button>
+              </div>
+            </div>
+            <div class="model-picker-bar" id="judge-picker-bar">
+              <div id="selected-judge-model" class="selected-models"></div>
+              <button
+                id="judge-picker-add-btn"
+                type="button"
+                class="model-picker-add-btn"
+                aria-label="Add judge model"
+                aria-expanded="false"
+                aria-controls="judge-picker-popover"
+              >+</button>
+              <div id="judge-picker-popover" class="model-picker-popover hidden" role="dialog" aria-label="Choose judge model">
+                <div class="model-picker-popover-header">
+                  <input id="judge-search" type="search" placeholder="Search OpenRouter models…" autocomplete="off" />
+                  <span id="judge-picker-count" class="model-picker-count muted"></span>
+                </div>
+                <div id="append-model-role-toggle" class="append-model-role-toggle hidden" role="radiogroup" aria-label="Model role">
+                  <label class="mode-option">
+                    <input type="radio" name="append_model_role" value="idea" checked />
+                    <span>Idea models</span>
+                  </label>
+                  <label class="mode-option">
+                    <input type="radio" name="append_model_role" value="judge" />
+                    <span>Judges</span>
+                  </label>
+                </div>
+                <div id="judge-picker-append-selection" class="judge-picker-append-selection hidden">
+                  <div id="append-judge-selected" class="selected-models append-judge-selected"></div>
+                </div>
+                <div id="judge-dropdown-list" class="model-dropdown-list" tabindex="0"></div>
+                <div id="judge-picker-append-actions" class="judge-picker-append-actions hidden">
+                  <button id="append-judge-cancel-btn" type="button" class="text-btn">Cancel</button>
+                  <button id="append-judge-confirm-btn" type="button" class="append-judge-confirm-btn" disabled>Add models</button>
+                </div>
+              </div>
+            </div>
+            <p class="form-hint muted">One or more LLMs score each reconstruction against the held-out ground-truth idea. On completed runs, use Add models to append idea models or more judges.</p>
+          </div>
+
+          <div id="evaluation-mode-section" class="form-row evaluation-mode-row">
+            <label>Evaluation mode</label>
+            <div class="mode-toggle" role="radiogroup" aria-label="Evaluation mode">
+              <label class="mode-option">
+                <input type="radio" name="evaluation_mode" value="default" checked />
+                <span>Default</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="evaluation_mode" value="hindsight" />
+                <span>HindSight</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="evaluation_mode" value="x" />
+                <span>X</span>
+              </label>
+            </div>
+            <p id="evaluation-mode-hint" class="form-hint muted">Default uses LLM reviewers and a Swiss tournament. HindSight constrains literature to before a cutoff date and scores ideas against future publications. X uses the same scientific pipeline as Default, then drafts a faithful 3-post thread for sharing.</p>
+          </div>
+
+          <div id="cutoff-date-row" class="form-row cutoff-date-row hidden">
+            <label for="cutoff-date-input">Cutoff date <span class="muted">(T)</span></label>
+            <div id="cutoff-date-warning" class="cutoff-warning hidden" role="alert">
+              <strong>Warning:</strong> T must be <em>after</em> every selected model’s release date. Otherwise the model’s training data may already include post-T papers used for evaluation (data contamination).
+            </div>
+            <p id="cutoff-date-constraint" class="cutoff-constraint muted hidden"></p>
+            <input
+              id="cutoff-date-input"
+              name="cutoff_date"
+              type="date"
+            />
+            <p class="form-hint muted">Ideas use only literature published before T.</p>
+
+            <label for="evaluation-window-end-input" class="evaluation-window-label">Evaluation window end</label>
+            <input
+              id="evaluation-window-end-input"
+              name="evaluation_window_end"
+              type="date"
+            />
+            <p id="evaluation-window-days-display" class="evaluation-window-days muted">Evaluation window: — days</p>
+            <p class="form-hint muted">Papers published after T through this end date are used as ground truth. Adjust either date to set the window length.</p>
+          </div>
+
+          <div class="launch-actions">
+            <button type="submit" id="start-btn" class="primary-btn">Launch Pipeline</button>
+          </div>
+          <p id="launch-progress" class="launch-progress muted hidden" aria-live="polite"></p>
+        </form>
+      </section>
+
+      
+      <section id="nature-x-panel" class="nature-x-panel hidden">
+        <div class="nature-x-toolbar">
+          <div>
+            <label for="nature-x-filter" class="muted">Filter</label>
+            <select id="nature-x-filter">
+              <option value="">All</option>
+              <option value="field_review">Field review</option>
+              <option value="queued">Queued</option>
+              <option value="running">Running</option>
+              <option value="budget_review">Budget review</option>
+              <option value="awaiting_publish">Awaiting publish</option>
+              <option value="published">Published</option>
+              <option value="failed">Failed</option>
+              <option value="skipped">Skipped</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="nature-x-toolbar-actions">
+            <button id="nature-x-refresh-btn" type="button">Refresh</button>
+            <button id="nature-x-poll-btn" type="button" class="primary-btn">Poll now</button>
+          </div>
+        </div>
+        <div id="nature-x-status" class="nature-x-status"></div>
+        <div id="nature-x-list" class="nature-x-list"></div>
+      </section>
+
+<section id="run-panel" class="run-panel hidden">
+        <div id="run-meta" class="run-meta"></div>
+
+        <div id="result-panel" class="result-panel hidden">
+          <h2>Results</h2>
+          <div id="result-content"></div>
+        </div>
+
+                  <div id="spend-panel" class="spend-panel hidden">
+            <div class="spend-panel-header">
+              <div>
+                <div class="spend-label muted">Spend</div>
+                <div id="spend-total" class="spend-total">$0.00</div>
+              </div>
+              <div id="spend-budget-meta" class="spend-budget-meta muted"></div>
+            </div>
+            <div id="spend-bar" class="spend-bar" aria-hidden="true"></div>
+            <div id="spend-breakdown" class="spend-breakdown"></div>
+            <div id="budget-gate" class="budget-gate hidden" role="alert">
+              <div id="budget-gate-message" class="budget-gate-message"></div>
+              <div class="budget-gate-actions">
+                <button id="approve-budget-btn" type="button" class="primary-btn">Allow +$1 and continue</button>
+              </div>
+            </div>
+          </div>
+
+
+        <details id="stream-panel" class="stream-panel">
+          <summary class="stream-panel-summary">
+            <span class="stream-panel-title">Generation process</span>
+            <button
+              id="stream-expand-all-btn"
+              class="stream-expand-all-btn hidden"
+              type="button"
+              aria-pressed="false"
+            >Expand all</button>
+            <span id="stream-panel-meta" class="stream-panel-meta muted"></span>
+            <span id="stream-status" class="stream-status hidden" aria-live="polite">Live</span>
+          </summary>
+          <div class="stream-container">
+            <div id="stream-log" class="stream-log"></div>
+            <div id="stream-pending" class="stream-pending hidden">
+              <span class="stream-pending-dot"></span>
+              <span id="stream-pending-text">Waiting for next step…</span>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <aside id="paper-viewer" class="paper-viewer hidden" aria-hidden="true">
+      <div class="paper-viewer-toolbar">
+        <div id="paper-viewer-title" class="paper-viewer-title"></div>
+        <div class="paper-viewer-actions">
+          <a id="paper-viewer-open-tab" class="paper-viewer-open-tab" href="#" target="_blank" rel="noopener noreferrer">Open in tab</a>
+          <button id="paper-viewer-close" class="paper-viewer-close" type="button" aria-label="Close viewer">×</button>
+        </div>
+      </div>
+      <div class="paper-viewer-body">
+        <div class="paper-viewer-loading" aria-hidden="true">
+          <div class="paper-viewer-loading-spinner"></div>
+          <div>Loading preview…</div>
+        </div>
+        <iframe id="paper-viewer-frame" class="paper-viewer-frame" title="Paper preview"></iframe>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js?v=87"></script>
+    <script src="/static/nature_x.js"></script>
+</body>
+</html>
